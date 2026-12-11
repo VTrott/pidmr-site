@@ -1,0 +1,238 @@
+---
+import  BaseLayout from "../layouts/BaseLayout.astro";
+import PageBanner from "../components/PageBanner.astro";
+
+const history = [
+    {year:"1930", title: "The vision", text:"On June 6, 1930 received a divine vision and revelation. Asked what he would do with it, he answered: 'I will show it to my fellow man'"},
+    {year:"1932", title: "The school begins", text: "The school was established in Springfield, Ohio, and the first chart was painted it was named, The Elementary Chart."},
+    {year: "1958", title:"California", text:"The school moved to California."},
+    {year:"1991", title: "Florida", text:"The school moved to Florida under the direction of Dr.Glenn W. Kinley, and still teaches the divine vision today, in person and on Zoom."},
+];
+
+const aims = [
+    "To help you find and know Yahweh our Elohim as he really is and actually exists.",
+    "To form a nucleus of Universal Brotherhood of Humanity in Yahshua the messiah without distinction of race or nationality, creed, sex, caste or color.",
+    "To investigate the unexplained Spirit Law or so-called Law of Nature and the powers latent in man.",
+    "To encourage and promote the studies of the scriptures, comparative religions, psychology, philosophy, and modern (practical and occult) science.",
+    "To extirpate current superstition, skepticism and ignorance.",
+    "To learn, know and understand the operation of Yahweh's eternal purpose through the dispensations and ages.",
+    "To discern and avoid being deceived by Lucifer, the serpent, the devil, the dragon or Satan and his demons operating the mystery of iniquity on Earth through the dispensations of time.",
+    "To earnestly contend for the common salvation and faith, which was once delivered unto the sons or children of Yahweh.",
+    "To make known that Yahweh, from the beginning, ordained there is no other name given among men whereby man can be saved, saving the name of Yahshua the Messiah.",
+    "To inherit eternal life now in the kingdom of Yahshua the Messiah, with the hope of immortal glorification in the new Earth state."
+]; 
+
+const steps = [
+    {title:"The bell", text: " The moderator rings a bell to open class, then introduces the officers, our beliefs and our history."},
+    {title:"Prayer and scripture", text: "A member is called to pray (no need to bow your head or close your eyes), then a scripture lesson is read."}, 
+    {title: "The speakers", text:"Speakers are called by the moderator by the Holy Spirit. No one reads a prepared lecture."},
+    {title: "Music and Closing", text:"On Sundays our music department plays original songs. Class ends with a doxology."}
+];
+---
+<BaseLayout title ="About">
+    <PageBanner
+        title="About our school"
+        lead="A school not a church. Studying the scriptures together since 1930."
+    />
+
+    <section class="section">
+        <div class="container">
+            <p class="eyebrow"> Our history</p>
+            <h2> Nearly a century of teaching </h2>
+            <ol class="timeline">
+                {history.map((item) =>(
+                    <li>
+                        <span class="year">{item.year}</span>
+                        <span class="title">{item.title}</span>
+                        <span class="text">{item.text}</span>
+                    </li>
+                ))}
+            </ol>
+            <a href="BIOGRAPHY_PDF_LINK" class="more">Read the founder's biography</a>
+        </div>
+    </section>
+
+    <section class="section cream">
+        <div class="container two-col">
+            <div>
+                <p class="eyebrow">Aims and objectives</p>
+                <h2>What every class sets out to do</h2>
+                <p class="intro">Each class is conducted to fulfill these ten aims. Our slogan is to 'Speak the Truth'</p>
+            </div>
+            <ol class="aims">
+                {aims.map((aim) => <li>{aim}</li>)}
+            </ol>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <p class="eyebrow">Visiting a class</p>
+            <h2>What to expect</h2>
+            <p class="intro">New here? This is how a class runs, so nothing catches you off guard.</p>
+            <ol class="steps">
+                {steps.map((step,index) => (
+                    <li>
+                        <span class="step-number">Step {index + 1}</span>
+                        <span class="title">{step.title}</span>
+                        <span class="text">{step.text}</span>
+                    </li>
+                ))}
+            </ol>
+            <a href="/calendar" class="button">See when we meet</a>
+        </div>
+    </section>
+</BaseLayout>
+
+<style>
+    .section {
+        padding:56px 0;
+    }
+    .cream {
+        background: var(--cream);
+    }
+    h2{
+        margin: 8px 0 16px;
+        color: var(--navy);
+        font-size: 30px;
+        line-height:1.15;
+    }
+    .intro {
+        margin: 0 0 24px;
+        max-width:640px;
+        font-size:17px; 
+        line-height:1.7;
+        color: #3A4252;
+    }
+    .more {
+        display:inline-block;
+        margin-top:24px;
+        font-size:14px; 
+        font-weight:700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+    /*Timeline */
+    .timeline { 
+        list-style:none;
+        margin: 24px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 28px;
+    }
+    .timeline li {
+        display:flex;
+        flex-direction:column;
+        gap:6px;
+        border-left: 4px solid var(--gold);
+        padding-left:20px;
+    }
+    .year {
+        font-family:var(--serif);
+        font-size:36px;
+        line-height:1;
+        color: var(--navy);
+    }
+    .title {
+        font-weight:700;
+        color: var(--navy);
+    }
+    .text {
+        font-size:15px; 
+        line-height:1.6;
+        color:#3A4252;
+    }
+
+    /*Aims */
+    .aims { 
+        margin:0;
+        padding: 0;
+        list-style:none;
+        counter-reset: aim;
+    }
+    .aims li {
+        counter-increment: aim;
+        display:flex;
+        gap:16px;
+        padding:16px 0; 
+        border-bottom: 1px solid #DDD6C6;
+        font-size:16px;
+        line-height:1.6;
+        color:#3A4252;
+    }
+    .aims li::before {
+        content: counter(aim);
+        min-width:32px;
+        font-family:var(--serif);
+        font-size:26px; 
+        line-height: 1.1; 
+        color: #6B5A1E;
+    }
+
+    /* What to Expect */ 
+    .steps {
+        list-style: none; 
+        margin: 0 0 28px;
+        padding: 0;
+        display: grid;
+        gap:16px;
+    }
+    .steps li {
+        display: flex;
+        flex-direction:column;
+        gap: 8px;
+        padding: 24px; 
+        border: 1px solid #E5E1D6;
+        border-top: 4px solid var(--gold);
+        border-radius: 4px;
+    }
+    .step-number {
+        font-size:12px;
+        font-weight:700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color:#6B5A1E;
+    }
+    .steps .title {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size:22px;
+    }
+    .button {
+        display:inline-block; 
+        padding: 16px 28px;
+        border-radius: 4px;
+        background:var(--navy);
+        color: #FFFFFF;
+        text-decoration: none;
+        font-size:15px;
+        font-weight:700;
+        letter-spacing: 0.5px;
+        text-transform:uppercase;
+    }
+
+    @media(min-width:768px){
+        .section {
+            padding:96px 0;
+        }
+        h2 {
+            font-size:40px;
+        }
+        .timeline {
+            grid-template-columns: repeat(4,1fr);
+            gap: 24px;
+        }
+        .year {
+            font-size: 44px;
+        }
+        .two-col {
+            display: grid; 
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: start;
+        }
+        .steps {
+            grid-template-columns: repeat(4,1fr);
+        }
+    }
+</style>
