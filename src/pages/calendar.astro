@@ -3,139 +3,60 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageBanner from "../components/PageBanner.astro";
 
 const calendarId = "fa0db99dc95c77123f504b92ad9e6880332145a945438aca2642a2b86e807883@group.calendar.google.com";
-const zoomLink = "ZOOM_LINK";
-
 const id = encodeURIComponent(calendarId);
+const eventColor = encodeURIComponent("#D4A72C"); // gold
 const timezone = encodeURIComponent("America/New_York");
-const monthView=`https://calendar.google.com/calendar/embed?src=${id}&ctz=${timezone}&mode=MONTH&showPrint=0&showTitle=0`;
-const listView=`https://calendar.google.com/calendar/embed?src=${id}&ctz=${timezone}&mode=AGENDA&showPrint=0&showTitle=0`;
+const monthView = `https://calendar.google.com/calendar/embed?src=${id}&ctz=${timezone}&color=${eventColor}&mode=MONTH&showPrint=0&showTitle=0`;
+const listView = `https://calendar.google.com/calendar/embed?src=${id}&ctz=${timezone}&color=${eventColor}&mode=AGENDA&showPrint=0&showTitle=0`;
 const addToGoogle = `https://calendar.google.com/calendar/render?cid=${id}`;
 const addToApple = `webcal://calendar.google.com/calendar/ical/${id}/public/basic.ics`;
 ---
 <BaseLayout title="Calendar">
-    <PageBanner
-        title="Calendar"
-        lead="Where and when we meet. Our meeting place can change, so check here before you come."
-        />
+  <PageBanner
+    title="Calendar"
+    lead="Where and when we meet. Our meeting place can change, so check here before you come."
+  />
 
-        <section class="section">
-            <div class="container">
-                <div class="zoom-box">
-                    <div>
-                        <p class="eyebrow"> Can't make it in person?</p>
-                        <p class="zoom-text">Every class is also on Zoom, using the same link each time.</p>
-                    </div>
-                    <a href={zoomLink} class="button gold"> Join on Zoom</a>
-                </div>
+  <section class="section">
+    <div class="container">
+      <iframe class="month" src={monthView} title="Class calendar, month view" loading="lazy"></iframe>
+      <iframe class="list" src={listView} title="Class calendar, list of upcoming classes" loading="lazy"></iframe>
 
-                <iframe class="month" src={monthView} title="Class calendar, month view" loading="lazy"></iframe>
-                <iframe class="list" src={listView} title="Class calendar, list of upcoming classes" loading="lazy"></iframe>
-
-                <div class="add">
-                    <p class="eyebrow">Never miss a class</p>
-                    <p class="small">Add our calendar to your phone. Changes to times or places show up on their own.</p>
-                    <div class="buttons">
-                        <a href={addToGoogle} class="button navy">Add to Google Calendar</a>
-                        <a href={addToApple} class="button outline">Add to Apple Calendar</a>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <div class="add">
+        <p class="eyebrow">Never miss a class</p>
+        <p class="small">Add our calendar to your phone. Changes to times or places show up on their own.</p>
+        <div class="buttons">
+          <a href={addToGoogle} class="button navy">Add to Google Calendar</a>
+          <a href={addToApple} class="button outline">Add to Apple Calendar</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-    .section {
-        padding: 56px 0;
-    }
-    .zoom-box {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        padding: 24px;
-        margin-bottom: 32px;
-        background: var(--navy);
-        border-left: 6px solid var(--gold);
-        border-radius: 4px;
-    }
-    .zoom-box .eyebrow {
-        color: var(--gold);
-    }
-    .zoom-text {
-        margin: 6px 0 0;
-        font-size: 17px;
-        color:#FFFFFF;
-    }
-    
-    iframe {
-        width: 100%;
-        border: 1px solid #E5E1D6;
-        border-radius:4px;
-    }
-    .month { 
-        display: none;
-        height:640px;
-    }
-    .list {
-        height: 520px;
-    }
-    .add {
-        margin-top: 40px;
-        padding: 28px;
-        background: var(--cream);
-    }
-    .small {
-        margin: 8px 0 20px;
-        font-size: 16px;
-        line-height: 1.6;
-        color: #3A4252;
-    }
-    .buttons {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-    }
-    .button {
-        padding: 15px 26px;
-        border-radius: 4px;
-        text-align: center;
-        text-decoration: none;
-        font-size: 15px;
-        font-weight: 700;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-    }
-    .gold{
-        background: var(--gold);
-        color: var(--navy);
-    }
-    .navy {
-        background: var(--navy);
-        color: #FFFFFF;
-    }
-    .outline {
-        border: 2px solid var(--navy);
-        color: var(--navy);
-        padding: 13px 24px;
-    }
+  .section { padding: 56px 0; }
 
-    @media (min-width:768px) {
-        .section{
-            padding:72px 0 96px;
-        }
-        .zoom-box {
-            flex-direction:row;
-            justify-content: space-between;
-            align-items: center;
-            padding: 32px 40px;
-        }
-        .month {
-            display:block;
-        }
-        .list {
-            display:none;
-        }
-        .buttons {
-            flex-direction: row;
-        }
-    }
+
+  iframe { width: 100%; border: 1px solid #E5E1D6; border-radius: 4px; }
+  .month { display: none; height: 640px; }
+  .list { height: 520px; }
+
+  .add { margin-top: 40px; padding: 28px; background: var(--cream); border-radius: 4px; }
+  .small { margin: 8px 0 20px; font-size: 16px; line-height: 1.6; color: #3A4252; }
+  .buttons { display: flex; flex-direction: column; gap: 12px; }
+
+  .button {
+    padding: 15px 26px; border-radius: 4px; text-align: center; text-decoration: none;
+    font-size: 15px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+  }
+  .navy { background: var(--navy); color: #FFFFFF; }
+  .outline { border: 2px solid var(--navy); color: var(--navy); padding: 13px 24px; }
+
+  @media (min-width: 768px) {
+    .section { padding: 72px 0 96px; }
+    .month { display: block; }
+    .list { display: none; }
+    .buttons { flex-direction: row; }
+  }
 </style>
