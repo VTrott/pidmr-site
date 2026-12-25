@@ -1,8 +1,8 @@
 ---
 const officers = [
-  { name: "Dr. Benin & Lynn-Della Trotter", role: "President" },
-  { name: "Dr. David Hayes", role: "Vice President" },
-  { name: "Dr. Lisa & Antoine Irvis", role: "Secretary / Treasurer" },
+  { name: "Dr. Benin Trotter", role: "President", photo:"/images/ben-trotter.png"},
+  { name: "Dr. David Hayes", role: "Vice President", photo:"/images/DavidHayes_fromFB.jpg" },
+  { name: "Dr. Lisa Irvis", role: "Secretary / Treasurer", photo:"/images/LisaIrvis_fromFB.jpg"},
 ];
 ---
 <section class="officers">
@@ -13,8 +13,7 @@ const officers = [
     <ul class="list">
       {officers.map((officer) => (
         <li>
-          <div class="portrait" aria-hidden="true"></div>
-          <div>
+           <img class="portrait" src={officer.photo} alt={officer.name} loading="lazy" />          <div>
             <p class="name">{officer.name}</p>
             <p class="role">{officer.role}</p>
           </div>
@@ -43,7 +42,15 @@ const officers = [
      padding: 12px 0; border-bottom: 1px solid #E5E1D6;
   }
   .list li:last-child { border-bottom: none; }
-  .portrait { width: 72px; height: 72px; flex-shrink: 0; border-radius: 4px; background: #E8E4DA; }
+  .portrait { 
+      width: 72px; 
+      height: 72px; 
+      flex-shrink: 0;
+      border-radius: 4px;
+      background: #E8E4DA;
+      object-fit: cover;
+      object-position: center 20%;
+  }
   .name { margin: 0; font-size: 17px; font-weight: 600; color: var(--navy); }
   .role {
     margin: 4px 0 0; color: var(--gold-text);
