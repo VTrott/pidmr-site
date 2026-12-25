@@ -1,0 +1,294 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageBanner from "../components/PageBanner.astro";
+import { giving, shops, uses } from "../data/support.js";
+---
+<BaseLayout title="Contact and Give">
+    <PageBanner
+        title="Contact and give"
+        lead="Questions about the school or planning a visit? We'd love to hear from you."/>
+
+        <section class="section">
+            <div class="container two-col">
+                <form name="contact" method="POST" data-netlify="true" class="form">
+                    <p class="eyebrow"> Send a message</p>
+                    <h2>Write to us</h2>
+                    <input type="hidden" name="form-name" value="contact"/>
+
+                    <label>
+                        Your name
+                        <input type="text" name="name" autocomplete="name" required/>
+                    </label>
+                    <label>
+                        Email
+                        <input type="email" name="email" autocomplete="email" required/>
+                    </label>
+                    <label>
+                        Message
+                        <textarea name="message" rows="5" required></textarea>
+                    </label>
+                    <button type="submit" class="button navy">Send message</button>
+                </form>
+
+                <div class="direct">
+                    <p class="eyebrow">Reach us directly</p>
+                    <div>
+                        <p class="label">Email</p>
+                        <a href="mailto:pasadenaidmr@gmail.com">pasadenaidmr@gmail.com</a>
+                    </div>
+                    <div>
+                        <p class="label">Phone</p>
+                        <a href="tel:+13862909089">386-290-9089</a>
+                    </div>
+                    <div>
+                        <p class="label">Follow</p>
+                        <a href="https://www.facebook.com/pidmr.org">Facebook</a>
+                    </div>
+                    <div>
+                        <p class="label">Where we meet</p>
+                        <p class="small">Our meeting place is changing. <a href="/calendar"> See the calendar </a> for the next class</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section give" id="give">
+            <div class="container">
+                <p class="eyebrow">Support the school</p>
+                <h2>Help keep the teaching going</h2>
+                <p class="intro">PIDMR is run by volunteers and supported by its members and friends. Every gift and every purchase goes to the work of the school.</p>
+            
+                <div class="cards">
+                    {giving.map((way)=> (
+                        <div class="card">
+                            <p class ="label">{way.name}</p>
+                            <p class="card-title">{way.title}</p>
+                            <p class="small">{way.text}</p>
+                            <a href={way.href} class="button gold" target="_blank" rel="noopener">{way.button}</a>
+                        </div>
+                    ))}
+                </div>
+
+                <h3>Shop to support the school</h3>
+                <div class="cards">
+                    {shops.map((shop) => (
+                        <a href={shop.href} class="card shop" target="_blank" rel="noopener">
+                            <p class="card-title">{shop.name}</p>
+                            <p class="small">{shop.text}</p>
+                            <span class="visit"> Visit our {shop.name} shop →</span>
+                        </a>
+                    ))}
+                </div>
+
+                <h3>Where your gift goes</h3>
+                <ul class="uses">
+                    {uses.map((use) => (
+                        <li>
+                            <span class="use-title">{use.title}</span>
+                            <span class="small">{use.text}</span>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </section>
+</BaseLayout>
+
+<style>
+    .section {
+        padding: 56px 0;
+    }
+    h2 {
+        margin: 8px 0 16px;
+        color: var(--navy);
+        font-size: 30px;
+        line-height: 1.15;
+    }
+    .two-col {
+        display:grid;
+        gap: 48px;
+    }
+
+    /* Form */
+    .form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+    label {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--navy);
+    }
+    input, textarea {
+        font: inherit;
+        padding: 14px;
+        border: 1.5px solid #CFC8B8;
+        border-radius: 4px;
+        background: #FFFFFFF;
+    }
+    input:focus, textarea:focus {
+        outline: 3px solid var(--gold);
+        outline-offset: 1px;
+        border-color: var(--navy);
+    }
+
+    .button {
+        display: inline-block;
+        padding: 15px 26px;
+        border: none;
+        border-radius: 4px;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        text-align:center;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .navy {
+        background: var(--navy);
+        color:#FFFFFF;
+        align-self: flex-start;
+    }
+    .gold {
+        background: var(--gold);
+        color: var(--navy);
+        margin-top: auto;
+    }
+
+    /* Direct contact */ 
+    .direct {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 28px; 
+        background: var(--cream);
+        border-radius: 4px; 
+        align-self: start;
+    }
+    .direct a {
+        font-size: 18px;
+        font-weight: 600;
+    }
+    
+    .label {
+        margin: 0 0 4px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #6B5A1E;
+    }
+
+    .small {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.6;
+        color:#3A4252;
+    }
+
+    /* Give Section */
+    .give {
+        background: var(--navy);
+    }
+    .give h2 {
+        color:#FFFFFF;
+    }
+    .give .eyebrow {
+        color: var(--gold);
+    }
+    .intro {
+        margin: 0 0 32px;
+        max-width: 620px;
+        font-size: 17px;
+        line-height: 1.7;
+        color: #C9D1E0;
+    }
+    h3 {
+        margin: 40px 0 16px;
+        font-family: var(--serif);
+        font-weight:400;
+        font-size: 24px;
+        color: #FFFFFF;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: minmax(0,1fr);
+        gap: 16px;
+    }
+    .card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 24px;
+        background: #FFFFFF;
+        border-radius: 4px;
+        text-decoration: none;
+    }
+    .card-title {
+        margin:0;
+        font-family: var(--serif);
+        font-size: 24px;
+        color: var(--navy);
+        overflow-wrap: anywhere;
+    }
+    .shop {
+        border-top: 4px solid var(--gold);
+    }
+    .visit {
+        margin-top: auto;
+        font-weight: 600;
+        color: var(--navy);
+    }
+    .shop:hover .visit {
+        text-decoration:underline;
+    }
+
+    .uses {
+        list-style:none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 20px;
+    }
+    .uses li {
+        display:flex;
+        flex-direction: column;
+        gap: 6px;
+        border-left: 4px solid var(--gold);
+        padding-left: 20px;
+    }
+    .use-title {
+        font-weight: 700; 
+        color: #FFFFFF;
+    }
+    .uses .small {
+        color: #C9D1E0;
+    }
+
+    @media (min-width:768px) {
+        .section {
+            padding: 96px 0;
+        }
+        h2 {
+            font-size:40px;
+        }
+        .two-col {
+            grid-template-colums: 7fr 5fr;
+            gap: 64px;
+        }
+        .cards {
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .uses {
+            grid-template-columns: repeat(3, 1fr); 
+            gap:32px;
+        }
+    }
+</style>

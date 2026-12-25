@@ -1,0 +1,185 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageBanner from "../components/PageBanner.astro";
+import { faqs } from "../data/faq.js";
+
+const groups = [
+    {id:"about-the-school", name: "About the school"},
+    { id: "what-we-teach", name: "What we teach"}
+];
+---
+<BaseLayout title="FAQ">
+    <PageBanner
+        title="Questions people ask"
+        lead="Straight answers about who we are, what we teach, and what a class is like."/>
+    
+    <section class="section">
+        <div class="container layout">
+            <aside>
+                <p class="eyebrow">Jump to </p>
+                {groups.map((group) => <a href={`#${group.id}`} class="jump">{group.name}</a>)}
+                <div class="ask">
+                    <p class="ask-title">Still have a question?</p>
+                    <p>Send it to us and an officer will reach out.</p>
+                    <a href="/contact">Contact us →</a>
+                </div>
+            </aside>
+
+            <div>
+                {groups.map((group) =>(
+                    <div class="group">
+                        <h2 id={group.id}>{group.name}</h2>
+                        {faqs
+                        .filter((item) => item.group === group.name)
+                        .map((item) => (
+                            <details id={item.id}>
+                                <summary>{item.question}</summary>
+                                <div class="answer">
+                                    <p class="headline">{item.headline}</p>
+                                    <div set:html={item.body}/>
+                                </div>
+                            </details>
+                        ))}
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+</BaseLayout>
+
+<script>
+    const id= window.location.hash.slice(1);
+    if(id){
+        const target = document.getElementById(id);
+        if(target && target.tagName === "DETAILS")target.open =true;
+    }
+</script>
+
+<style>
+    .section {
+        padding: 56px 0;
+    }
+    .layout {
+        display:grid;
+        gap: 40px;
+    }
+    aside {
+        display:flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .jump{
+        font-size: 17px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+    .ask {
+        margin-top: 16px;
+        padding:24px;
+        background: var(--cream);
+        border-radius: 4px;
+    }
+    .ask p {
+        margin: 0 0 8px;
+        color: #3A4252;
+    }
+    .ask .ask-title {
+        font-family: var(--serif);
+        font-size: 22px;
+        color: var(--navy);
+    }
+    .ask a {
+        font-weight:600;
+    }
+
+    .group + .group {
+        margin-top: 40px; 
+    }
+    h2 {
+        margin: 0 0 4px; 
+        color: var(--navy);
+        font-size: 28px;
+        scroll-margin-top: 24px;
+    }
+
+    details {
+        border-bottom: 1px solid #D6D0C2;
+        scroll-margin-top: 24px;
+    }
+    summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 18px 0;
+        cursor: pointer;
+        list-style: none;
+        font-size: 17px; 
+        font-weight:500;
+        color: var(--navy);
+    }
+
+    summary::-webkit-details-marker {
+        display:none;
+    }
+    summary::after {
+        content:"+";
+        font-size:24px;
+        color: #6B5A1E;
+    }
+    details[open] summary::after{
+        content:"-";
+    }
+    .answer {
+        padding-bottom:20px;
+        font-size: 16px;
+        line-height: 1.7;
+        color: #3A4252;
+    }
+    .headline {
+        margin: 0 0 12px;
+        font-family: var(--serif);
+        font-size: 20px;
+        line-height:1.4;
+        color: var(--navy);
+    }
+    .answer :global(p){ 
+        margin: 0 0 12px;
+    }
+    .answer :global(blockquote){
+        margin: 0 0 12px; 
+        padding-left: 16px;
+        border-left: 3px solid var(--gold);
+    }
+    .answer :global(cite){
+        font-style: normal;
+        font-size:13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #6B5A1E;
+    }
+    .answer :global(strong){
+        color:#B3261E;
+    }
+
+    @media (min-width:768px) {
+        .section {
+            padding: 96px 0;
+        }
+        .layout {
+            grid-template-columns: 1fr 2.2fr;
+            gap: 64px; 
+            align-items: start;
+        }
+        aside {
+            position: sticky;
+            top: 24px;
+
+        }
+        summary {
+            font-size: 19px;
+            padding: 22px 0;
+        }
+    }
+</style>

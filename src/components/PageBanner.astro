@@ -1,0 +1,48 @@
+---
+const { title, lead} = Astro.props;
+---
+
+<section class="banner">
+    <div class="container inner">
+        <h1>{title}</h1>
+        {lead && <p class="lead">{lead}</p>}
+    </div>
+</section>
+
+<style>
+    .banner { 
+         background: var(--navy);
+         padding: 44px 0 52px;
+        }
+    .inner {
+        display:flex;
+        flex-direction: column;
+        gap:12px;
+    }
+
+    h1 {
+        margin:0;
+        color:#FFFFFF;
+        font-size:36px;
+        line-height: 1.1;
+    }
+    .lead {
+        margin: 0;
+        max-width: 620px;
+        font-size:17px;
+        line-height:1.6;
+        color: #C9D1E0;
+    }
+
+    @media (min-width:768px) {
+        .banner{
+            padding: 72px 0 80px;
+        }
+        .h1 {
+            font-size:56px;
+        }
+        .lead {
+            font-size:19px;
+        }
+    }
+</style>

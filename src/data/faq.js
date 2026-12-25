@@ -1,6 +1,7 @@
 export const faqs = [
     {
         id:"school",
+        group:"About the school",
         question: "Why is this called a school and not a church?",
         headline: "Church comes from the Hebrew word for 'Congregation of Israel' ",
         onHome: true,
@@ -21,6 +22,7 @@ export const faqs = [
     },
     {
         id:"bible",
+        group:"What we teach",
         question:"What version of the Bible does your class study? ",
         headline:"We study from the KJV, inserting the true and correct name.",
         onHome:true,
@@ -32,6 +34,7 @@ export const faqs = [
     },
     {
         id:"name",
+        group:"What we teach",
         question: "Why do you believe the creator's name is Yahweh Elohim Yahshua? ",
         headline:"The true name of our creator is Yahweh Elohim Yahshua",
         onHome:true,
