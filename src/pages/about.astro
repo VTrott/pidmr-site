@@ -1,6 +1,7 @@
 ---
 import  BaseLayout from "../layouts/BaseLayout.astro";
 import PageBanner from "../components/PageBanner.astro";
+import VisitBand from "../components/VisitBand.astro";
 
 const history = [
     {year:"1930", title: "The vision", text:"On June 6, 1930 received a divine vision and revelation. Asked what he would do with it, he answered: 'I will show it to my fellow man'"},
@@ -28,14 +29,38 @@ const steps = [
     {title: "The speakers", text:"Speakers are called by the moderator by the Holy Spirit. No one reads a prepared lecture."},
     {title: "Music and Closing", text:"On Sundays our music department plays original songs. Class ends with a doxology."}
 ];
+
+const proofs = [
+  { title: "The tabernacle pattern", text: "The pattern given to Moses: the Outer Court, the Holy Place and the Most Holy Place." },
+  { title: "The universe", text: "Creation, from the first heaven to the days of creation, follows the same pattern." },
+  { title: "Your body", text: "The head, chest and body match the Most Holy Place, Holy Place and Outer Court." },
+];
 ---
 <BaseLayout title ="About">
     <PageBanner
-        title="About our school"
-        lead="A school not a church. Studying the scriptures together since 1930."
-    />
+    eyebrow="About PIDMR"
+    title="A school to learn and study the scriptures, since 1930"
+    lead="We are a school, not a church. People of every background come together to study the Bible and the divine vision."
+    image="/images/founder-chart.png"
+    position="center 60%"
+    layout="split"
+  />
 
-    <section class="section">
+     <section class="section">
+    <div class="container split">
+      <img src="/images/yahn-teaching.jpeg" alt="A teacher in a white suit pointing to the painted charts" class="photo" style="object-position: center 35%" />
+      <div class="text">
+        <p class="eyebrow">Who we are</p>
+        <h2>Students of the Word, together</h2>
+        <div class="rule"></div>
+        <p>The Pasadena Institute of Divine Metaphysical Research teaches the scriptures through the divine vision given to Dr. Henry C. Kinley. Classes are open to anyone who wants to learn, whatever their religious background.</p>
+        <p>Members study, speak and sing together every week, in person and on Zoom.</p>
+      </div>
+    </div>
+  </section>
+
+
+    <section class="section cream">
         <div class="container">
             <p class="eyebrow"> Our history</p>
             <h2> Nearly a century of teaching </h2>
@@ -52,187 +77,141 @@ const steps = [
         </div>
     </section>
 
-    <section class="section cream">
-        <div class="container two-col">
-            <div>
-                <p class="eyebrow">Aims and objectives</p>
-                <h2>What every class sets out to do</h2>
-                <p class="intro">Each class is conducted to fulfill these ten aims. Our slogan is to 'Speak the Truth'</p>
-            </div>
-            <ol class="aims">
-                {aims.map((aim) => <li>{aim}</li>)}
-            </ol>
-        </div>
-    </section>
-
     <section class="section">
-        <div class="container">
-            <p class="eyebrow">Visiting a class</p>
-            <h2>What to expect</h2>
-            <p class="intro">New here? This is how a class runs, so nothing catches you off guard.</p>
-            <ol class="steps">
-                {steps.map((step,index) => (
-                    <li>
-                        <span class="step-number">Step {index + 1}</span>
-                        <span class="title">{step.title}</span>
-                        <span class="text">{step.text}</span>
-                    </li>
-                ))}
-            </ol>
-            <a href="/calendar" class="button">See when we meet</a>
-        </div>
-    </section>
+    <div class="container split">
+      <div class="frame">
+        <img src="/images/tabernacle-pattern.png" alt="The tabernacle pattern, with the studies of the world arranged around it" />
+      </div>
+      <div class="text">
+        <p class="eyebrow">What sets us apart</p>
+        <h2>One vision, proven three ways</h2>
+        <div class="rule"></div>
+        <p>Dr. Kinley said he received a divine vision, and asked to be held to proving it by three witnesses. Every subject of study, from astronomy to anatomy, fits around the same pattern.</p>
+        <ol class="proofs">
+          {proofs.map((proof, index) => (
+            <li>
+              <span class="number">{index + 1}</span>
+              <span>
+                <span class="card-title">{proof.title}</span>
+                <span class="small">{proof.text}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section quote">
+    <div class="container">
+      <blockquote>
+        <p>“I will show it to my fellow man.”</p>
+        <cite>Dr. Henry C. Kinley, 1930</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="text">
+        <p class="eyebrow">Visiting a class</p>
+        <h2>What to expect</h2>
+        <p>New here? This is how a class runs, so nothing catches you off guard.</p>
+        <ol class="steps">
+          {steps.map((step, index) => (
+            <li>
+              <span class="circle">{index + 1}</span>
+              <span>
+                <span class="card-title">{step.title}</span>
+                <span class="small">{step.text}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <img src="/images/class-empty.jpeg" alt="The classroom set up with rows of chairs facing the podium" class="photo" style="object-position: center 60%" />
+    </div>
+  </section>
+
+    <section class="section cream">
+    <div class="container two-col">
+      <div class="text">
+        <p class="eyebrow">Aims and objectives</p>
+        <h2>What every class sets out to do</h2>
+        <div class="rule"></div>
+        <p>Each class is conducted to fulfill these ten aims. Our slogan is simple: Speak the Truth.</p>
+      </div>
+      <ol class="aims">
+        {aims.map((aim) => <li>{aim}</li>)}
+      </ol>
+    </div>
+  </section>
+
+    <VisitBand image="/images/last_class.jpg" fit="whole"/>
 </BaseLayout>
 
 <style>
-    .section {
-        padding:56px 0;
-    }
-    .cream {
-        background: var(--cream);
-    }
-    h2{
-        margin: 8px 0 16px;
-        color: var(--navy);
-        font-size: 30px;
-        line-height:1.15;
-    }
-    .intro {
-        margin: 0 0 24px;
-        max-width:640px;
-        font-size:17px; 
-        line-height:1.7;
-        color: #3A4252;
-    }
-    .more {
-        display:inline-block;
-        margin-top:24px;
-        font-size:14px; 
-        font-weight:700;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-    }
-    /*Timeline */
-    .timeline { 
-        list-style:none;
-        margin: 24px 0 0;
-        padding: 0;
-        display: grid;
-        gap: 28px;
-    }
-    .timeline li {
-        display:flex;
-        flex-direction:column;
-        gap:6px;
-        border-left: 4px solid var(--gold);
-        padding-left:20px;
-    }
-    .year {
-        font-family:var(--serif);
-        font-size:36px;
-        line-height:1;
-        color: var(--navy);
-    }
-    .title {
-        font-weight:700;
-        color: var(--navy);
-    }
-    .text {
-        font-size:15px; 
-        line-height:1.6;
-        color:#3A4252;
-    }
+  .section { padding: 56px 0; }
+  .cream { background: var(--cream); }
+  h2 { margin: 0; color: var(--navy); font-size: 30px; line-height: 1.15; }
+  .text { display: flex; flex-direction: column; gap: 16px; }
+  .text > p:not(.eyebrow) { margin: 0; font-size: 16px; line-height: 1.7; color: #3A4252; }
+  .rule { width: 64px; height: 4px; background: var(--gold); }
+  .small { display: block; font-size: 15px; line-height: 1.6; color: #3A4252; }
+  .card-title { display: block; margin-bottom: 4px; font-family: var(--serif); font-size: 22px; color: var(--navy); }
+  .more { display: inline-block; margin-top: 24px; font-size: 14px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
 
-    /*Aims */
-    .aims { 
-        margin:0;
-        padding: 0;
-        list-style:none;
-        counter-reset: aim;
-    }
-    .aims li {
-        counter-increment: aim;
-        display:flex;
-        gap:16px;
-        padding:16px 0; 
-        border-bottom: 1px solid #DDD6C6;
-        font-size:16px;
-        line-height:1.6;
-        color:#3A4252;
-    }
-    .aims li::before {
-        content: counter(aim);
-        min-width:32px;
-        font-family:var(--serif);
-        font-size:26px; 
-        line-height: 1.1; 
-        color: #6B5A1E;
-    }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; }
+  .photo { width: 100%; height: 260px; object-fit: cover; border-radius: 4px; display: block; }
 
-    /* What to Expect */ 
-    .steps {
-        list-style: none; 
-        margin: 0 0 28px;
-        padding: 0;
-        display: grid;
-        gap:16px;
-    }
-    .steps li {
-        display: flex;
-        flex-direction:column;
-        gap: 8px;
-        padding: 24px; 
-        border: 1px solid #E5E1D6;
-        border-top: 4px solid var(--gold);
-        border-radius: 4px;
-    }
-    .step-number {
-        font-size:12px;
-        font-weight:700;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        color:#6B5A1E;
-    }
-    .steps .title {
-        font-family: var(--serif);
-        font-weight: 400;
-        font-size:22px;
-    }
-    .button {
-        display:inline-block; 
-        padding: 16px 28px;
-        border-radius: 4px;
-        background:var(--navy);
-        color: #FFFFFF;
-        text-decoration: none;
-        font-size:15px;
-        font-weight:700;
-        letter-spacing: 0.5px;
-        text-transform:uppercase;
-    }
+  .timeline { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 28px; }
+  .timeline li { display: flex; flex-direction: column; gap: 6px; border-left: 4px solid var(--gold); padding-left: 20px; }
+  .year { font-family: var(--serif); font-size: 36px; line-height: 1; color: var(--navy); }
+  .item-title { font-weight: 700; color: var(--navy); }
 
-    @media(min-width:768px){
-        .section {
-            padding:96px 0;
-        }
-        h2 {
-            font-size:40px;
-        }
-        .timeline {
-            grid-template-columns: repeat(4,1fr);
-            gap: 24px;
-        }
-        .year {
-            font-size: 44px;
-        }
-        .two-col {
-            display: grid; 
-            grid-template-columns: 1fr 1fr;
-            gap: 64px;
-            align-items: start;
-        }
-        .steps {
-            grid-template-columns: repeat(4,1fr);
-        }
-    }
+  .frame { background: #FFFFFF; border: 1px solid #E5E1D6; border-radius: 4px; padding: 16px; }
+  .frame img { width: 100%; height: 380px; object-fit: contain; display: block; }
+  .proofs { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .proofs li { display: flex; gap: 18px; padding: 20px; background: var(--cream); border-left: 4px solid var(--gold); border-radius: 4px; }
+  .number { flex: none; width: 32px; font-family: var(--serif); font-size: 34px; line-height: 1; color: var(--gold-text); }
+
+  .quote { background: var(--navy); text-align: center; }
+  blockquote { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  blockquote p { margin: 0; max-width: 900px; font-family: var(--serif); font-size: 28px; line-height: 1.25; color: #FFFFFF; }
+  cite { font-style: normal; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); }
+
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li { display: flex; gap: 20px; padding: 18px 0; border-bottom: 1px solid #E5E1D6; }
+  .circle {
+    flex: none; width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--gold); color: var(--navy); font-weight: 700; font-size: 18px;
+  }
+
+  .two-col { display: grid; gap: 32px; }
+  .aims { margin: 0; padding: 0; list-style: none; counter-reset: aim; }
+  .aims li {
+    counter-increment: aim;
+    display: flex; gap: 16px;
+    padding: 16px 0; border-bottom: 1px solid #DDD6C6;
+    font-size: 16px; line-height: 1.6; color: #3A4252;
+  }
+  .aims li::before {
+    content: counter(aim);
+    min-width: 32px;
+    font-family: var(--serif); font-size: 26px; line-height: 1.1; color: var(--gold-text);
+  }
+
+  @media (min-width: 768px) {
+    .section { padding: 96px 0; }
+    h2 { font-size: 42px; }
+    .text > p:not(.eyebrow) { font-size: 18px; }
+    .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+    .photo { height: 460px; }
+    .frame img { height: 560px; }
+    .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .year { font-size: 44px; }
+    blockquote p { font-size: 44px; }
+    .two-col { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+  }
 </style>

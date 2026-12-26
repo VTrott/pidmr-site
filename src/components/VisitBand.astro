@@ -1,0 +1,48 @@
+---
+const { image, position = "center", fit = "cover" } = Astro.props;
+const zoomLink = "https://us06web.zoom.us/j/4842737490?fbclid=IwY2xjawWc3C9leHRuA2FlbQIxMABwZG9mBWJyaWQRMXdIQ1BjcjhvanFyYjhSRmdzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfL_7aCd79PBGkOR__LaDfKN5t3afcrzNV15oL-gcVWdQMjmuhHeD9MMVYm5E_aem_88rfWFj9xFGyIXgPp6covw#success";
+---
+<section class:list={["visit", { whole: fit === "whole" }]} style={`--photo: url(${image}); --position: ${position};`}>
+  {fit === "whole" && <div class="sharp" aria-hidden="true"></div>}
+  <div class="container inner">
+    <p class="eyebrow">Visit a class</p>
+    <h2>Come study the scriptures with us</h2>
+    <p class="text">Everyone is welcome, in person or on Zoom. You don't need to bring anything or know anyone.</p>
+    <div class="buttons">
+      <a href="/calendar" class="button gold">See when we meet</a>
+      <a href={zoomLink} class="button outline">Join on Zoom</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .visit {
+    position: relative; overflow: hidden; padding: 64px 0; text-align: center;
+    background-image: var(--photo); background-size: cover; background-position: var(--position);
+  }
+
+  .whole { background-image: none; }
+  .whole::after {
+    content: ""; position: absolute; inset: -40px;
+    background: var(--photo) center / cover; filter: blur(24px);
+  }
+  .whole .sharp {
+    position: absolute; inset: 0;
+    background: var(--photo) center / contain no-repeat;
+    z-index: 1;
+  }
+  .visit::before { content: ""; position: absolute; inset: 0; background: rgba(19, 34, 63, 0.82); z-index: 2; }
+  .inner { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .eyebrow { color: var(--gold); }
+  h2 { margin: 0; color: #FFFFFF; font-size: 30px; line-height: 1.15; }
+  .text { margin: 0; max-width: 560px; font-size: 17px; line-height: 1.7; color: #E6EAF2; }
+  .buttons { display: flex; flex-direction: column; gap: 14px; width: 100%; margin-top: 8px; }
+  .button { padding: 15px 26px; border-radius: 4px; text-decoration: none; text-align: center; font-size: 14px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+  .gold { background: var(--gold); color: var(--navy); }
+  .outline { border: 2px solid #FFFFFF; color: #FFFFFF; }
+  @media (min-width: 768px) {
+    .visit { padding: 112px 0; }
+    h2 { font-size: 42px; }
+    .buttons { flex-direction: row; justify-content: center; width: auto; }
+  }
+</style>

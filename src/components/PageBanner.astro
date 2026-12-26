@@ -1,80 +1,60 @@
 ---
-import { undefined } from "astro:schema";
-
-const { title, lead, eyebrow, image, position="center"} = Astro.props;
-const photoStyle = image 
-? `background-image: url(${image});background-position: ${position};`
-:undefined;
+const { title, lead, eyebrow, image, position = "center", layout = "behind" } = Astro.props;
 ---
-
-<section class:list={["banner", { photo:image}]} style={photoStyle}>
-    <div class="container inner">
-        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-        <h1>{title}</h1>
-        {lead && <p class="lead">{lead}</p>}
-    </div>
+<section class:list={["banner", { photo: image, split: image && layout === "split" }]}>
+  {image && <img src={image} alt="" class="banner-img" style={`object-position: ${position};`} />}
+  <div class="container inner">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
 </section>
 
 <style>
-    .banner { 
-         background: var(--navy);
-         padding: 44px 0 52px;
-        }
-    .inner {
-        display:flex;
-        flex-direction: column;
-        gap:12px;
-    }
+  .banner { background-color: var(--navy); padding: 44px 0 52px; }
+  .inner { display: flex; flex-direction: column; gap: 12px; }
+  h1 { margin: 0; color: #FFFFFF; font-size: 36px; line-height: 1.1; }
+  .lead { margin: 0; max-width: 640px; font-size: 17px; line-height: 1.6; color: #E6EAF2; }
+  .eyebrow { color: var(--gold); }
 
-    h1 {
-        margin:0;
-        color:#FFFFFF;
-        font-size:36px;
-        line-height: 1.1;
-    }
-    .lead {
-        margin: 0;
-        max-width: 640px;
-        font-size:17px;
-        line-height:1.6;
-        color: #E6EAF2;
-    }
-    .eyebrow{
-        color: var(--gold);
-    }
+  .photo { padding-top: 0; }
+  .banner-img { display: block; width: 100%; height: auto; max-height: 320px; object-fit: cover; margin-bottom: 32px; }
+
+  @media (min-width: 768px) {
+    .banner { padding: 72px 0 80px; }
+    h1 { font-size: 60px; line-height: 1.05; }
+    .lead { font-size: 20px; }
+
     .photo {
-        position: relative;
-        min-height: 340px;
-        display: flex;
-        align-items: flex-end;
-        background-size: cover;
+      position: relative;
+      min-height: 440px;
+      display: flex;
+      align-items: flex-end;
+      padding-top: 72px;
     }
-  .photo::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(180deg, rgba(19, 34, 63, 0.55), rgba(11, 23, 48, 0.92));
+    .banner-img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      max-height: none;
+      margin: 0;
+      object-fit: cover;
     }
-  .photo .inner { 
-        position: relative; 
-        width: 100%; 
+    .photo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(19, 34, 63, 0.55), rgba(11, 23, 48, 0.92));
     }
+    .photo .inner { position: relative; z-index: 2; width: 100%; }
 
-
-    @media (min-width: 768px) {
-    .banner { 
-        padding: 72px 0 80px; 
+    /* layout="split": photo on the right half, words on navy on the left */
+    .split .banner-img { left: 50%; width: 50%; }
+    .split::before {
+      left: 50%;
+      background: linear-gradient(90deg, var(--navy), rgba(19, 34, 63, 0) 40%);
     }
-    .photo { 
-        min-height: 440px; 
-        padding-bottom: 72px; 
-    }
-    h1 { 
-        font-size: 60px; 
-        line-height: 1.05;
-    }
-    .lead { 
-        font-size: 20px; 
-    }
+    .split .inner > * { max-width: 46%; }
   }
 </style>
