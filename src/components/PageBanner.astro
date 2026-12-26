@@ -1,9 +1,15 @@
 ---
-const { title, lead} = Astro.props;
+import { undefined } from "astro:schema";
+
+const { title, lead, eyebrow, image, position="center"} = Astro.props;
+const photoStyle = image 
+? `background-image: url(${image});background-position: ${position};`
+:undefined;
 ---
 
-<section class="banner">
+<section class:list={["banner", { photo:image}]} style={photoStyle}>
     <div class="container inner">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
         <h1>{title}</h1>
         {lead && <p class="lead">{lead}</p>}
     </div>
@@ -28,21 +34,47 @@ const { title, lead} = Astro.props;
     }
     .lead {
         margin: 0;
-        max-width: 620px;
+        max-width: 640px;
         font-size:17px;
         line-height:1.6;
-        color: #C9D1E0;
+        color: #E6EAF2;
+    }
+    .eyebrow{
+        color: var(--gold);
+    }
+    .photo {
+        position: relative;
+        min-height: 340px;
+        display: flex;
+        align-items: flex-end;
+        background-size: cover;
+    }
+  .photo::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(19, 34, 63, 0.55), rgba(11, 23, 48, 0.92));
+    }
+  .photo .inner { 
+        position: relative; 
+        width: 100%; 
     }
 
-    @media (min-width:768px) {
-        .banner{
-            padding: 72px 0 80px;
-        }
-        .h1 {
-            font-size:56px;
-        }
-        .lead {
-            font-size:19px;
-        }
+
+    @media (min-width: 768px) {
+    .banner { 
+        padding: 72px 0 80px; 
     }
+    .photo { 
+        min-height: 440px; 
+        padding-bottom: 72px; 
+    }
+    h1 { 
+        font-size: 60px; 
+        line-height: 1.05;
+    }
+    .lead { 
+        font-size: 20px; 
+    }
+  }
 </style>
