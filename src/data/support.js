@@ -5,6 +5,8 @@ export const giving = [
         text:"Give to our current campaign and follow its progress",
         href:"https://www.gofundme.com/f/help-our-bible-class-find-a-new-home-after-31-years/cl/o?attribution_id=sl%3A7f1c375c-c37a-44bc-997a-a53e79234320&lang=en_US&ts=1797981564&utm_campaign=man_sharesheet_dash&utm_content=amp30-treatment-3-social&utm_medium=customer&utm_source=copy_link&cp_src=d",
         button:"Give on GoFundMe",
+        image:"/images/chart-rollin.webp",
+        imageAlt:"Members unrolling one of the painted teaching charts together"
     },
     {
         name:"Round Up",
